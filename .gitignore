@@ -1,0 +1,15 @@
+# Calisma zamani olusuran kişisel veriler
+*.log
+*.json
+son-mod.txt
+*.pptx
+*.pdf
+*.bak
+*.bak-*
+*.old
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
