@@ -413,8 +413,8 @@ function New-ToolWindow([bool]$isMirror) {
     $x.Btn1280x800 = Add-Btn "1280 x 800" 15 176 150 30 { Apply-Preset 1280 800 60 }
     $x.Btn1920x1080 = Add-Btn "1920 x 1080" 175 176 150 30 { Apply-Preset 1920 1080 60 }
     $x.BtnEdge = Add-Btn "Kenar Testi" 335 176 150 30 { if ($script:target) { Show-EdgeTest $script:target } }
-    $x.BtnUp = Add-Btn "▲ Yukari" 15 212 95 30 { Step-Mode -1 }
-    $x.BtnDown = Add-Btn "▼ Asagi" 115 212 95 30 { Step-Mode 1 }
+    $x.BtnUp = Add-Btn "Yukari (^)" 15 212 95 30 { Step-Mode -1 }
+    $x.BtnDown = Add-Btn "Asagi (v)" 115 212 95 30 { Step-Mode 1 }
     $x.BtnUndo = Add-Btn "Geri Al" 215 212 130 30 { Undo-Mode }
     $x.BtnRefresh = Add-Btn "Yenile" 350 212 70 30 { Update-All }
     $x.BtnClose = Add-Btn "Kapat" 425 212 70 30 { $script:cikis = $true; $form.Close() }

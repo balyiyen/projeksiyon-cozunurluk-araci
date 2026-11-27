@@ -4,6 +4,16 @@ Windows laptopunu bir VGA projeksiyona bağlayıp sunum yaptığınızda oluşan
 
 İnternet, yönetici yetkisi, sürücü kurulumu veya sınıf projeksiyonunun markasını bilme gerektirmez.
 
+## Ekran görüntüleri
+
+Kurulumdan önce arayüzün nasıl göründüğünü görmek için:
+
+![Aracın laptop ve projeksiyon ekranlarındaki görünümü](docs/arac-iki-ekran.png)
+
+Tek pencere görünümleri: [laptop ekranı](docs/arac-laptop.png) · [projeksiyon penceresi](docs/arac-projeksiyon.png)
+
+> Görüntülerde örnek olarak 1920×1200 modu seçili görünüyor; bu bir örnektir. Cihazınız için doğru modu listeden veya hazır tuşlardan seçin.
+
 ## Sorun nedir?
 
 VGA kablolarının çoğu DDC/EDID hatlarını (pin 12 / 15) taşımaz. Windows projeksiyonu tanıyamadığı için ona "Generic Non-PnP Monitor" olarak davranır ve genel bir mod (genelde 1024×768) gönderir. Projeksiyonun paneli bundan farklıysa görüntüyü "ekrana doldur" mantığıyla ölçekler ve kenarlardan piksel kırpar.
