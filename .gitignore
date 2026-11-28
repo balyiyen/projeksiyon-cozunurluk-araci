@@ -8,6 +8,10 @@ son-mod.txt
 *.bak-*
 *.old
 
+# Derleme ciktilari (EXE sadece Releases'te yayinlanir)
+dist/
+launcher/arac.ico
+
 # Editor / OS
 .vscode/
 .idea/

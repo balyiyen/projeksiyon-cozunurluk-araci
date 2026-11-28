@@ -42,6 +42,18 @@ Bu araç, doğru modu saniyeler içinde seçmenizi ve bir kez seçtiğiniz modu 
 
 ## Kurulum
 
+### Hızlı başlangıç: tek dosya (kurulum gerekmez)
+
+Sadece kullanmak istiyorsanız kaynak koda ihtiyacınız yok. **[Releases](https://github.com/balyiyen/projeksiyon-cozunurluk-araci/releases/latest)** sayfasından `ProjeksiyonAraci.exe` dosyasını indirip çift tıklayın. İşlem bu kadar.
+
+- Kurulum yok, yönetici yetkisi yok, internet yok.
+- EXE, betikleri kendi içinde taşır; ilk açılışta `%LOCALAPPDATA%\projeksiyon\exe` klasörüne çıkarır ve aracı konsol penceresi açmadan başlatır.
+- Dosyayı silmek yeterlidir; sistemde kalıcı bir değişiklik bırakmaz.
+
+> **Windows uyarısı:** EXE dijital olarak imzalı olmadığı için ilk çalıştırmada "Windows korumalı bilgisayarınızı korudu" (SmartScreen) ekranı çıkabilir. **Ek bilgi → Yine de çalıştır** ile devam edebilirsiniz. Dosyanın özetini (SHA256) Releases notlarında bulabilir, isterseniz kendiniz doğrulayabilirsiniz. Kaynağından emin olmak isterseniz aşağıdaki betik tabanlı kurulumu tercih edebilirsiniz.
+
+### Kaynak koddan kurulum (isteğe bağlı)
+
 1. Depoyu istediğiniz bir klasöre indirin (ör. `C:\Tools\projeksiyon-cozunurluk-araci`).
 2. PowerShell'de:
 
