@@ -1,5 +1,7 @@
 # Projeksiyon Çözünürlük Aracı
 
+[![Türkçe](https://img.shields.io/badge/T%C3%BCrk%C3%A7e%20%F0%9F%87%B9%F0%9F%87%B7-README-green)](README.md) [![English](https://img.shields.io/badge/English%20%F0%9F%87%AC%F0%9F%87%A7-README.en-green)](README.en.md) [![Telegram](https://img.shields.io/badge/Telegram-%F0%9F%92%AC%20yeb__dbm-26A5E4?logo=telegram&logoColor=white)](https://t.me/yeb_dbm)
+
 Windows laptopunu bir VGA projeksiyona bağlayıp sunum yaptığınızda oluşan **sağ/alt kırpma** sorununu çözmek için geliştirilmiş, tamamen yerel çalışan küçük bir araç setidir.
 
 İnternet, yönetici yetkisi, sürücü kurulumu veya sınıf projeksiyonunun markasını bilme gerektirmez.
@@ -28,17 +30,17 @@ Kural:
 
 Bu araç, doğru modu saniyeler içinde seçmenizi ve bir kez seçtiğiniz modu sonraki bağlantılarda otomatik uygulamanızı sağlar.
 
-## Özellikler
+## ✨ Özellikler
 
-- **Akıllı liste:** yalnızca 59–60 Hz modlar, 1920×1200'e kadar, büyükten küçüğe sıralı.
-- **Hazır mod tuşları:** 1280×768, 1024×768, 1280×720, 1280×800, 1920×1080.
-- **▲ / ▼ tuşları:** listede adım adım ilerleyip modu anında uygular.
-- **Kenar Testi:** projeksiyonda siyah ekran, beyaz çerçeve ve köşe işaretleri gösterir. Dört kenar görünüyorsa kırpma yoktur.
-- **Kablo teşhisi:** EDID okunabiliyorsa yeşil ("cihaz tanındı"), okunamıyorsa turuncu ("DDC yok, genel modlar") gösterir.
-- **Geri Al:** bozulan görüntüyü bir önceki moda döndürür.
-- **Otomatik mod:** projeksiyon takıldığında en son doğru bulunan mod kendiliğinden uygulanır.
-- **İki ekran desteği:** ana pencere her zaman laptopun dahili ekranında açılır; 5 saniye işlem yapılmazsa aynı butonlu pencere projeksiyonda da görünür ve oradan da kontrol edilebilir.
-- Konsol/cmd penceresi açmaz, yönetici yetkisi istemez.
+- 📋 **Akıllı liste:** yalnızca 59–60 Hz modlar, 1920×1200'e kadar, büyükten küçüğe sıralı.
+- ⌨️ **Hazır mod tuşları:** 1280×768, 1024×768, 1280×720, 1280×800, 1920×1080.
+- ▲▼ **Yukarı/Aşağı tuşları:** listede adım adım ilerleyip modu anında uygular.
+- 🖼️ **Kenar Testi:** projeksiyonda siyah ekran, beyaz çerçeve ve köşe işaretleri gösterir. Dört kenar görünüyorsa kırpma yoktur.
+- 🔌 **Kablo teşhisi:** EDID okunabiliyorsa yeşil ("cihaz tanındı"), okunamıyorsa turuncu ("DDC yok, genel modlar") gösterir.
+- ↩️ **Geri Al:** bozulan görüntüyü bir önceki moda döndürür.
+- 🔄 **Otomatik mod:** projeksiyon takıldığında en son doğru bulunan mod kendiliğinden uygulanır.
+- 🖥️ **İki ekran desteği:** ana pencere her zaman laptopun dahili ekranında açılır; 5 saniye işlem yapılmazsa aynı butonlu pencere projeksiyonda da görünür ve oradan da kontrol edilebilir.
+- 📦 Konsol/cmd penceresi açmaz, yönetici yetkisi istemez.
 
 ## Kurulum
 
@@ -113,6 +115,10 @@ powershell -File projeksiyon-otomatik.ps1 -TestNoApply
 - Otomatik başlatma varsayılan olarak kurulmaz; `-OtomatikBaslatma` ile açıkça etkinleştirilir.
 - Yazılım "olduğu gibi" ("AS IS") sunulur; projeksiyon donanımına özel davranışlardan sorumluluk kabul edilmez.
 
-## Lisans
+## 📄 Lisans
 
 MIT — bkz. [LICENSE](LICENSE).
+
+---
+
+[![💬 Telegram'dan yazın](https://img.shields.io/badge/Telegram%27den%20yaz%C4%B1n-%F0%9F%92%AC%20%40yeb__dbm-26A5E4?logo=telegram&logoColor=white)](https://t.me/yeb_dbm)
