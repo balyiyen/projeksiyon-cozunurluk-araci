@@ -1,12 +1,10 @@
 # 🖥️ Projeksiyon Çözünürlük Aracı
 
-[🇹🇷 Türkçe](#tr) · [🇬🇧 English](#en)
+[🇹🇷 Türkçe](#-türkçe) · [🇬🇧 English](#-english)
 
 Windows laptopunuzu VGA projeksiyona bağlayıp sunum yaptığınızda oluşan **sağ/alt kırpma** sorununu çözen, tamamen yerel çalışan küçük bir araç. İnternet, yönetici yetkisi, sürücü kurulumu veya projeksiyon markasını bilme gerektirmez.
 
 ---
-
-<a id="tr"></a>
 
 ## 🇹🇷 Türkçe
 
@@ -77,8 +75,6 @@ Windows 10/11 · PowerShell 5.1 · Yönetici yetkisi yok · İnternet yok. Betik
 **Lisans:** MIT — [LICENSE](LICENSE).
 
 ---
-
-<a id="en"></a>
 
 ## 🇬🇧 English
 
