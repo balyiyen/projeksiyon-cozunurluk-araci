@@ -1,26 +1,32 @@
-# Projeksiyon Çözünürlük Aracı
+# 🖥️ Projeksiyon Çözünürlük Aracı
 
-[![Türkçe](https://img.shields.io/badge/T%C3%BCrk%C3%A7e%20%F0%9F%87%B9%F0%9F%87%B7-README-green)](README.md) [![English](https://img.shields.io/badge/English%20%F0%9F%87%AC%F0%9F%87%A7-README.en-green)](README.en.md) [![Telegram](https://img.shields.io/badge/Telegram-%F0%9F%92%AC%20yeb__dbm-26A5E4?logo=telegram&logoColor=white)](https://t.me/yeb_dbm)
+[🇹🇷 Türkçe](#tr) · [🇬🇧 English](#en)
 
-Windows laptopunu bir VGA projeksiyona bağlayıp sunum yaptığınızda oluşan **sağ/alt kırpma** sorununu çözmek için geliştirilmiş, tamamen yerel çalışan küçük bir araç setidir.
+Windows laptopunuzu VGA projeksiyona bağlayıp sunum yaptığınızda oluşan **sağ/alt kırpma** sorununu çözen, tamamen yerel çalışan küçük bir araç. İnternet, yönetici yetkisi, sürücü kurulumu veya projeksiyon markasını bilme gerektirmez.
 
-İnternet, yönetici yetkisi, sürücü kurulumu veya sınıf projeksiyonunun markasını bilme gerektirmez.
+---
 
-## Ekran görüntüleri
+<a id="tr"></a>
 
-Kurulumdan önce arayüzün nasıl göründüğünü görmek için:
+## 🇹🇷 Türkçe
 
-![Aracın laptop ve projeksiyon ekranlarındaki görünümü](docs/arac-iki-ekran.png)
+### Hızlı başlangıç — tek dosya 📦
 
-Tek pencere görünümleri: [laptop ekranı](docs/arac-laptop.png) · [projeksiyon penceresi](docs/arac-projeksiyon.png)
+**[Releases → En son sürüm](https://github.com/balyiyen/projeksiyon-cozunurluk-araci/releases/latest)** sayfasından `ProjeksiyonAraci.exe` dosyasını indirin ve **çift tıklayın**. Kurulum yok, komut yok, internet yok.
 
-> Görüntülerde örnek olarak 1920×1200 modu seçili görünüyor; bu bir örnektir. Cihazınız için doğru modu listeden veya hazır tuşlardan seçin.
+> EXE dijital imzalı olmadığı için Windows ilk açılışta SmartScreen uyarısı gösterebilir: **Ek bilgi → Yine de çalıştır**. Dosya özeti (SHA256) Releases notlarındadır.
 
-## Sorun nedir?
+### Ekran görüntüleri
 
-VGA kablolarının çoğu DDC/EDID hatlarını (pin 12 / 15) taşımaz. Windows projeksiyonu tanıyamadığı için ona "Generic Non-PnP Monitor" olarak davranır ve genel bir mod (genelde 1024×768) gönderir. Projeksiyonun paneli bundan farklıysa görüntüyü "ekrana doldur" mantığıyla ölçekler ve kenarlardan piksel kırpar.
+Arayüzün Türkçe ve İngilizce halleri (üstte dil seçici, altta Telegram butonu):
 
-Kural:
+![Dil seçicili arayüz](docs/arac-iki-ekran.png)
+
+Tek pencere: [Türkçe](docs/arac-laptop.png) · [English](docs/arac-projeksiyon.png)
+
+### Sorun nedir?
+
+VGA kablolarının çoğu DDC/EDID hatlarını (pin 12 / 15) taşımaz. Windows projeksiyonu tanıyamadığı için genel bir mod (genelde 1024×768) gönderir. Projeksiyonun paneli bundan farklıysa görüntüyü ekrana dolduracak şekilde ölçekler ve kenarlardan piksel kırpar.
 
 | Gönderilen sinyal | Sonuç |
 |---|---|
@@ -28,97 +34,120 @@ Kural:
 | Panel ile **aynı** (1280×768) | 1:1, en net görüntü |
 | Panelden **küçük** (1024×768 → 1280×768) | Büyütülürken **sağ ve alttan kırpılır** |
 
-Bu araç, doğru modu saniyeler içinde seçmenizi ve bir kez seçtiğiniz modu sonraki bağlantılarda otomatik uygulamanızı sağlar.
+### Özellikler
 
-## ✨ Özellikler
+- **Dil seçici:** üstteki 🇹🇷 / 🇬🇧 butonlarıyla tüm arayüz anında değişir; tercihiniz hatırlanır.
+- **Akıllı liste:** yalnızca 60 Hz modlar, 1920×1200'e kadar, büyükten küçüğe sıralı.
+- **Hazır mod tuşları:** 1280×768, 1024×768, 1280×720, 1280×800, 1920×1080.
+- **Yukarı (^) / Asagi (v):** listede adım adım ilerleyip modu anında uygular.
+- **Kenar Testi 🧪:** dört kenar görünüyorsa kırpma yoktur.
+- **Kablo teşhisi:** EDID okunabiliyorsa yeşil, okunamıyorsa turuncu bilgi.
+- **Geri Al:** bozulan görüntüyü önceki moda döndürür.
+- **Otomatik mod:** projeksiyon takıldığında son doğru mod uygulanır.
+- **İki ekran:** ana pencere laptop ekranında açılır; 5 sn işlem yoksa projeksiyonda da aynı arayüz görünür.
+- Konsol penceresi açmaz, yönetici yetkisi istemez.
 
-- 📋 **Akıllı liste:** yalnızca 59–60 Hz modlar, 1920×1200'e kadar, büyükten küçüğe sıralı.
-- ⌨️ **Hazır mod tuşları:** 1280×768, 1024×768, 1280×720, 1280×800, 1920×1080.
-- ▲▼ **Yukarı/Aşağı tuşları:** listede adım adım ilerleyip modu anında uygular.
-- 🖼️ **Kenar Testi:** projeksiyonda siyah ekran, beyaz çerçeve ve köşe işaretleri gösterir. Dört kenar görünüyorsa kırpma yoktur.
-- 🔌 **Kablo teşhisi:** EDID okunabiliyorsa yeşil ("cihaz tanındı"), okunamıyorsa turuncu ("DDC yok, genel modlar") gösterir.
-- ↩️ **Geri Al:** bozulan görüntüyü bir önceki moda döndürür.
-- 🔄 **Otomatik mod:** projeksiyon takıldığında en son doğru bulunan mod kendiliğinden uygulanır.
-- 🖥️ **İki ekran desteği:** ana pencere her zaman laptopun dahili ekranında açılır; 5 saniye işlem yapılmazsa aynı butonlu pencere projeksiyonda da görünür ve oradan da kontrol edilebilir.
-- 📦 Konsol/cmd penceresi açmaz, yönetici yetkisi istemez.
+### Kullanım
 
-## Kurulum
-
-### Hızlı başlangıç: tek dosya (kurulum gerekmez)
-
-Sadece kullanmak istiyorsanız kaynak koda ihtiyacınız yok. **[Releases](https://github.com/balyiyen/projeksiyon-cozunurluk-araci/releases/latest)** sayfasından `ProjeksiyonAraci.exe` dosyasını indirip çift tıklayın. İşlem bu kadar.
-
-- Kurulum yok, yönetici yetkisi yok, internet yok.
-- EXE, betikleri kendi içinde taşır; ilk açılışta `%LOCALAPPDATA%\projeksiyon\exe` klasörüne çıkarır ve aracı konsol penceresi açmadan başlatır.
-- Dosyayı silmek yeterlidir; sistemde kalıcı bir değişiklik bırakmaz.
-
-> **Windows uyarısı:** EXE dijital olarak imzalı olmadığı için ilk çalıştırmada "Windows korumalı bilgisayarınızı korudu" (SmartScreen) ekranı çıkabilir. **Ek bilgi → Yine de çalıştır** ile devam edebilirsiniz. Dosyanın özetini (SHA256) Releases notlarında bulabilir, isterseniz kendiniz doğrulayabilirsiniz. Kaynağından emin olmak isterseniz aşağıdaki betik tabanlı kurulumu tercih edebilirsiniz.
-
-### Kaynak koddan kurulum (isteğe bağlı)
-
-1. Depoyu istediğiniz bir klasöre indirin (ör. `C:\Tools\projeksiyon-cozunurluk-araci`).
-2. PowerShell'de:
-
-   ```powershell
-   .\kurulum.ps1
-   ```
-
-   Bu komut masaüstüne **Projeksiyon Ayari** kısayolu oluşturur.
-
-3. (İsteğe bağlı) Otomatik başlatmayı da kurmak için:
-
-   ```powershell
-   .\kurulum.ps1 -OtomatikBaslatma
-   ```
-
-   Bu durumda oturum açıldığında arka planda gizli bir izleyici çalışır ve projeksiyon takıldığında son kullanılan modu uygular.
-
-Dosyaları silerek kaldırabilirsiniz; sistemde başka bir değişiklik yapmaz. Otomatik başlatma kisayolunu `shell:startup` klasöründen silebilirsiniz.
-
-## Kullanım
-
-1. VGA kablosunu takın, `Win + P` → **Genişlet** (Sunucu Görünümü) veya **Çoğalt**.
-2. Masaüstündeki **Projeksiyon Ayari** kısayolunu açın.
-3. "Mevcut" satırından şu anki çözünürlüğü görün.
-4. Kırpma varsa:
-   - Yüksek modlardan başlayın (liste zaten yüksekten aşağı sıralı).
-   - `▲ Yukarı` / `▼ Aşağı` ile adım adım deneyin veya hazır tuşlara basın.
-   - `Kenar Testi` ile dört kenarın tam göründüğünü doğrulayın.
+1. VGA kablosunu takın, `Win + P` → **Genişlet** veya **Çoğalt**.
+2. `ProjeksiyonAraci.exe` dosyasını çalıştırın (veya masaüstündeki kısayolu açın).
+3. İsterseniz üstten **English** düğmesine basın.
+4. Kırpma varsa yüksek modlardan başlayıp deneyin; **Kenar Testi** ile doğrulayın.
 5. Sunumu `F5` ile başlatın.
 
-Görüntü hiç gelmiyorsa (çok eski 800×600 cihazlar) `1024 x 768` tuşuna basın veya `Geri Al`'ı kullanın.
+Görüntü hiç gelmiyorsa `1024 x 768` tuşuna basın veya **Geri Al**'ı kullanın.
 
-## Ayar dosyaları
-
-Kişisel ayarlar kullanıcı klasöründe tutulur ve depoya dahil edilmez:
-
-- `%LOCALAPPDATA%\projeksiyon\otomatik.json` — otomatik uygulama açık/kapalı ve kayıtlı mod.
-- `%LOCALAPPDATA%\projeksiyon\otomatik.log` — izleyici kayıtları.
-- `%LOCALAPPDATA%\projeksiyon\son-mod.txt` — son kullanılan mod.
-
-İzleyiciyi ekranı değiştirmeden test etmek için:
+### Kaynak koddan (isteğe bağlı)
 
 ```powershell
-powershell -File projeksiyon-otomatik.ps1 -TestNoApply
+.\kurulum.ps1              # masaüstü kısayolu
+.\kurulum.ps1 -OtomatikBaslatma   # + otomatik başlatma
 ```
 
-## Gereksinimler
+EXE'yi kendiniz derlemek için `launcher\build.ps1` (internet gerekmez).
 
-- Windows 10 / 11
-- PowerShell 5.1 (Windows ile birlikte gelir)
-- wscript.exe (Windows ile birlikte gelir)
+### Ayar dosyaları
 
-## Güvenlik ve sorumluluk
+Kişisel ayarlar `%LOCALAPPDATA%\projeksiyon` altında tutulur, depoya dahil edilmez: `son-mod.txt`, `otomatik.json`, `otomatik.log`, `lang.txt`.
 
-- Betikler `ChangeDisplaySettingsEx` ile **ikinci ekranın** çözünürlüğünü değiştirir; birincil ekranınıza dokunmaz.
-- Başlatıcılar `-ExecutionPolicy Bypass` kullanır; böylece imzasız yerel betik çalıştırılabilir. Kaynak kodu okuyup doğrulayabilirsiniz.
-- Otomatik başlatma varsayılan olarak kurulmaz; `-OtomatikBaslatma` ile açıkça etkinleştirilir.
-- Yazılım "olduğu gibi" ("AS IS") sunulur; projeksiyon donanımına özel davranışlardan sorumluluk kabul edilmez.
+### Gereksinimler ve güvenlik
 
-## 📄 Lisans
+Windows 10/11 · PowerShell 5.1 · Yönetici yetkisi yok · İnternet yok. Betikler yalnızca **ikinci ekranın** çözünürlüğünü değiştirir. Yazılım "olduğu gibi" sunulur.
 
-MIT — bkz. [LICENSE](LICENSE).
+**Lisans:** MIT — [LICENSE](LICENSE).
 
 ---
 
-[![💬 Telegram'dan yazın](https://img.shields.io/badge/Telegram%27den%20yaz%C4%B1n-%F0%9F%92%AC%20%40yeb__dbm-26A5E4?logo=telegram&logoColor=white)](https://t.me/yeb_dbm)
+<a id="en"></a>
+
+## 🇬🇧 English
+
+### Quick start — single file 📦
+
+Download `ProjeksiyonAraci.exe` from **[Releases → Latest](https://github.com/balyiyen/projeksiyon-cozunurluk-araci/releases/latest)** and **double-click** it. No installation, no commands, no internet.
+
+> The EXE is not digitally signed, so Windows may show a SmartScreen warning on first launch: **More info → Run anyway**. The SHA256 checksum is in the release notes.
+
+### Screenshots
+
+The interface in Turkish and English (language switcher at the top, Telegram button at the bottom):
+
+![Interface with language switcher](docs/arac-iki-ekran.png)
+
+Single window: [Türkçe](docs/arac-laptop.png) · [English](docs/arac-projeksiyon.png)
+
+### The problem
+
+Most VGA cables do not carry DDC/EDID lines (pins 12 / 15). Windows cannot identify the projector and sends a generic mode (usually 1024×768). If the projector panel differs, the image is scaled to fill the screen and pixels are cropped from the edges.
+
+| Signal sent | Result |
+|---|---|
+| **Larger** than panel (e.g. 1920×1080 → 1280×768) | Scaled down, black bars; **no cropping** |
+| **Same** as panel (1280×768) | 1:1, sharpest image |
+| **Smaller** than panel (1024×768 → 1280×768) | Scaled up, cropped at **right and bottom** |
+
+### Features
+
+- **Language switcher:** 🇹🇷 / 🇬🇧 buttons at the top change the whole interface instantly; your choice is remembered.
+- **Smart list:** 60 Hz only, up to 1920×1200, sorted largest first.
+- **Preset buttons:** 1280×768, 1024×768, 1280×720, 1280×800, 1920×1080.
+- **Up (^) / Down (v):** step through the list and apply modes instantly.
+- **Edge Test 🧪:** if all four edges are visible, there is no cropping.
+- **Cable diagnosis:** green when EDID is readable, orange when it is not.
+- **Undo:** return to the previous mode.
+- **Auto mode:** applies the last working mode when the projector is connected.
+- **Two screens:** the main window opens on the laptop; after 5 seconds of inactivity the same interface appears on the projector.
+- No console window, no administrator rights.
+
+### Usage
+
+1. Connect the VGA cable, press `Win + P` → **Extend** or **Duplicate**.
+2. Run `ProjeksiyonAraci.exe` (or the desktop shortcut).
+3. Click **English** at the top if needed.
+4. If cropped, start with the highest modes and verify with **Edge Test**.
+5. Start your presentation with `F5`.
+
+If no image appears, use `1024 x 768` or **Undo**.
+
+### From source (optional)
+
+```powershell
+.\kurulum.ps1                       # desktop shortcut
+.\kurulum.ps1 -OtomatikBaslatma     # + start with Windows
+```
+
+To build the EXE yourself: `launcher\build.ps1` (no internet required).
+
+### Settings files
+
+Personal settings live in `%LOCALAPPDATA%\projeksiyon` and are never committed: `son-mod.txt`, `otomatik.json`, `otomatik.log`, `lang.txt`.
+
+### Requirements and safety
+
+Windows 10/11 · PowerShell 5.1 · No admin rights · No internet. Scripts only change the **second display** resolution. Software is provided "as is".
+
+**License:** MIT — [LICENSE](LICENSE).
+
+---
+
+[![💬 Telegram: @yeb_dbm](https://img.shields.io/badge/Telegram-%F0%9F%92%AC%20%40yeb__dbm-26A5E4?logo=telegram&logoColor=white)](https://t.me/yeb_dbm)

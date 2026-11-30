@@ -1,4 +1,4 @@
-# Projeksiyon cozunurluk araci (GUI, iki ekran destekli)
+﻿# Projeksiyon cozunurluk araci (GUI, iki ekran destekli, TR / EN)
 # Ana pencere: laptop (birincil) ekrani. 5 sn islem yapilmazsa projeksiyona AYNI arayuz acilir.
 # Her iki pencere de ayni durumu kontrol eder. Yonetici yetkisi GEREKMEZ.
 
@@ -43,11 +43,110 @@ $script:target = $null
 $script:modeMap = @{}
 $script:lastMode = $null
 $script:sonMesaj = ""
+$script:sonMesajKey = $null
+$script:sonMesajArgs = $null
 $script:windows = @()
 
 $script:ayarDir = Join-Path $env:LOCALAPPDATA "projeksiyon"
 $script:ayarDosya = Join-Path $script:ayarDir "son-mod.txt"
 $script:otoDosya = Join-Path $script:ayarDir "otomatik.json"
+$script:langDosya = Join-Path $script:ayarDir "lang.txt"
+
+# ---------------- Dil / Language ----------------
+# Butun gorunen metinler (statik + dinamik) bu sozlukten gelir.
+$script:STR = @{
+  tr = @{
+    title       = "Projeksiyon Ayari"
+    modePick    = "Cozunurluk (60 Hz, buyukten kucuge):"
+    langLabel   = "Dil / Language:"
+    auto        = "Baglaninca otomatik uygula"
+    apply       = "Uygula"
+    preset1     = "1280 x 768"
+    preset2     = "1024 x 768"
+    preset3     = "1280 x 720"
+    preset4     = "1280 x 800"
+    preset5     = "1920 x 1080"
+    edge        = "Kenar Testi"
+    up          = "Yukari (^)"
+    down        = "Asagi (v)"
+    undo        = "Geri Al"
+    refresh     = "Yenile"
+    close       = "Kapat"
+    telegram    = "Telegram: @yeb_dbm"
+    noScreen    = "Ikinci ekran (projeksiyon) bulunamadi."
+    noScreenHint= "-> Kabloyu takin, Win+P ile Genislet secin, sonra Yenile."
+    edidOk      = "Kablo iyi: cihaz tanindi (EDID okundu)."
+    edidNone    = "Kablo DDC tasimiyor: model taninmiyor, liste genel modlar."
+    edidUnknown = "Kablo durumu okunamadi; listeden secin."
+    targetInfo  = "Hedef: {0}`r`nMevcut: {1}"
+    statusLast  = "Son kullanilan mod: {0}`r`nKirpma varsa once 'Kenar Testi'ne bakin."
+    autoOn      = "Otomatik acik: projeksiyon baglaninca {0} uygulanir."
+    autoOff     = "Otomatik kapali."
+    needProj    = "Once projeksiyonu baglayin (Win+P)."
+    modeApplied = "TAMAM: {0} x {1} @ {2} Hz uygulandi."
+    modeRestart = "Uygulandi ama yeniden baslatma isteniyor."
+    modeReject  = "Bu mod reddedildi (test kodu {0}). Baska bir mod deneyin."
+    modeFail    = "Uygulanamadi (kod {0})."
+    edgeTL      = "SOL UST"
+    edgeTR      = "SAG UST"
+    edgeBL      = "SOL ALT"
+    edgeBR      = "SAG ALT"
+    edgeMsg     = "Kenar cizgilerinin 4 tarafi da gorunuyorsa kirpma YOK.`r`nBiri eksikse baska mod secin.  (Cikis: ESC veya tikla)"
+  }
+  en = @{
+    title       = "Projection Settings"
+    modePick    = "Resolution (60 Hz, largest first):"
+    langLabel   = "Dil / Language:"
+    auto        = "Apply automatically when connected"
+    apply       = "Apply"
+    preset1     = "1280 x 768"
+    preset2     = "1024 x 768"
+    preset3     = "1280 x 720"
+    preset4     = "1280 x 800"
+    preset5     = "1920 x 1080"
+    edge        = "Edge Test"
+    up          = "Up (^)"
+    down        = "Down (v)"
+    undo        = "Undo"
+    refresh     = "Refresh"
+    close       = "Close"
+    telegram    = "Telegram: @yeb_dbm"
+    noScreen    = "Second screen (projector) not found."
+    noScreenHint= "-> Connect the cable, choose Win+P Extend, then Refresh."
+    edidOk      = "Cable OK: monitor identified (EDID read)."
+    edidNone    = "No DDC on cable: model unknown, using generic modes."
+    edidUnknown = "Cable status unknown; pick a mode from the list."
+    targetInfo  = "Target: {0}`r`nCurrent: {1}"
+    statusLast  = "Last used mode: {0}`r`nIf cropped, try 'Edge Test' first."
+    autoOn      = "Auto ON: {0} will be applied when projector connects."
+    autoOff     = "Auto OFF."
+    needProj    = "Connect the projector first (Win+P)."
+    modeApplied = "OK: {0} x {1} @ {2} Hz applied."
+    modeRestart = "Applied, but a restart is requested."
+    modeReject  = "Mode rejected (test code {0}). Try another mode."
+    modeFail    = "Could not apply (code {0})."
+    edgeTL      = "TOP LEFT"
+    edgeTR      = "TOP RIGHT"
+    edgeBL      = "BOTTOM LEFT"
+    edgeBR      = "BOTTOM RIGHT"
+    edgeMsg     = "If all 4 edges are visible, there is NO cropping.`r`nIf one is missing, pick another mode.  (Exit: ESC or click)"
+  }
+}
+
+function L([string]$key, [object[]]$par) {
+    $s = $script:STR[$script:lang][$key]
+    if ($null -eq $s) { return $key }
+    if ($par -and $par.Count -gt 0) { return ($s -f $par) }
+    return $s
+}
+
+$script:lang = "tr"
+try {
+    if (Test-Path $script:langDosya) {
+        $kayitli = (Get-Content $script:langDosya -Raw).Trim()
+        if ($kayitli -eq "en") { $script:lang = "en" }
+    }
+} catch { }
 
 function Get-TargetDevice {
     $sec = [System.Windows.Forms.Screen]::AllScreens | Where-Object { -not $_.Primary } | Select-Object -First 1
@@ -94,6 +193,7 @@ function Get-Modes([string]$dev) {
     return $list | Sort-Object @{ Expression = { $_.W * $_.H }; Descending = $true }, @{ Expression = { $_.W }; Descending = $true }
 }
 
+# Dahili sonuc kodu dondurur; ceviri Apply-Mode icinde yapilir (dil degisince metin degismesi icin).
 function Set-Mode([string]$dev, [int]$w, [int]$h, [int]$hz) {
     $dm = Get-CurrentMode $dev
     $dm.dmDeviceName = $dev
@@ -103,11 +203,11 @@ function Set-Mode([string]$dev, [int]$w, [int]$h, [int]$hz) {
     $dm.dmBitsPerPel = 32
     $dm.dmFields = [int](0x40000 -bor 0x80000 -bor 0x100000 -bor 0x400000)
     $test = [ProjDisp]::ChangeDisplaySettingsEx($dev, [ref]$dm, [IntPtr]::Zero, 0x00000002, [IntPtr]::Zero)
-    if ($test -ne 0) { return "Bu mod reddedildi (test kodu $test). Baska bir mod deneyin." }
+    if ($test -ne 0) { return "REJECT|$test" }
     $res = [ProjDisp]::ChangeDisplaySettingsEx($dev, [ref]$dm, [IntPtr]::Zero, 0x00000001, [IntPtr]::Zero)
-    if ($res -eq 0) { return "TAMAM: ${w} x ${h} @ ${hz} Hz uygulandi." }
-    if ($res -eq 1) { return "Uygulandi ama yeniden baslatma isteniyor." }
-    return "Uygulanamadi (kod $res)."
+    if ($res -eq 0) { return "OK|$w|$h|$hz" }
+    if ($res -eq 1) { return "RESTART" }
+    return "FAIL|$res"
 }
 
 function Save-LastMode([int]$w, [int]$h, [int]$hz) {
@@ -148,14 +248,19 @@ function Save-OtoConfig([bool]$enabled, [string]$mode) {
 
 function Apply-Mode([string]$dev, [int]$w, [int]$h, [int]$hz) {
     $prev = Get-CurrentMode $dev
-    $res = Set-Mode $dev $w $h $hz
-    if ($res.StartsWith("TAMAM") -or $res.StartsWith("Uygulandi")) {
+    $parca = @(((Set-Mode $dev $w $h $hz)).ToString() -split '\|')
+    $kod = $parca[0]
+    if ($kod -eq "OK" -or $kod -eq "RESTART") {
         $script:lastMode = @{ W = $prev.dmPelsWidth; H = $prev.dmPelsHeight; Hz = $prev.dmDisplayFrequency }
         Save-LastMode $w $h $hz
         $c = Get-OtoConfig
         Save-OtoConfig $c.enabled ("$w x $h @ $hz")
     }
-    return $res
+    if ($kod -eq "OK")      { $key = "modeApplied"; $args2 = @($w, $h, $hz) }
+    elseif ($kod -eq "RESTART") { $key = "modeRestart"; $args2 = @() }
+    elseif ($kod -eq "REJECT")  { $key = "modeReject";  $args2 = @($parca[1]) }
+    else                        { $key = "modeFail";    $args2 = @($parca[1]) }
+    return @{ Text = (L $key $args2); Key = $key; Args = $args2 }
 }
 
 # ---------------- Kenar / kirpma testi ----------------
@@ -180,7 +285,7 @@ function Show-EdgeTest([string]$dev) {
         $tf.Controls.Add($ln)
     }
     $font = New-Object System.Drawing.Font("Segoe UI", [math]::Max(14, [math]::Round($h/28)), [System.Drawing.FontStyle]::Bold)
-    foreach ($k in @(@("SOL UST",20,18), @("SAG UST",($w-260),18), @("SOL ALT",20,($h-90)), @("SAG ALT",($w-260),($h-90)))) {
+    foreach ($k in @(@((L 'edgeTL'),20,18), @((L 'edgeTR'),($w-260),18), @((L 'edgeBL'),20,($h-90)), @((L 'edgeBR'),($w-260),($h-90)))) {
         $l = New-Object System.Windows.Forms.Label
         $l.Text = $k[0]
         $l.Size = New-Object System.Drawing.Size(240, 60)
@@ -191,7 +296,7 @@ function Show-EdgeTest([string]$dev) {
         $tf.Controls.Add($l)
     }
     $mid = New-Object System.Windows.Forms.Label
-    $mid.Text = "Kenar cizgilerinin 4 tarafi da gorunuyorsa kirpma YOK.`r`nBiri eksikse baska mod secin.  (Cikis: ESC veya tikla)"
+    $mid.Text = L 'edgeMsg'
     $mid.Size = New-Object System.Drawing.Size($w, 120)
     $mid.Location = New-Object System.Drawing.Point(0, [int](($h-120)/2))
     $mid.ForeColor = [System.Drawing.Color]::White
@@ -229,7 +334,18 @@ function Show-EdgeTest([string]$dev) {
 $script:sonEtkilesim = Get-Date
 $script:mirror = $null
 
-function Set-Message([string]$m) {
+function Set-Message([string]$m, [string]$key, [object[]]$par) {
+    $script:sonMesaj = $m
+    $script:sonMesajKey = $key
+    $script:sonMesajArgs = $par
+    foreach ($x in $script:windows) {
+        if ($x.Form -and -not $x.Form.IsDisposed) { $x.LblStatus.Text = $m }
+    }
+}
+
+function Refresh-Message {
+    if (-not $script:sonMesajKey) { return }
+    $m = L $script:sonMesajKey $script:sonMesajArgs
     $script:sonMesaj = $m
     foreach ($x in $script:windows) {
         if ($x.Form -and -not $x.Form.IsDisposed) { $x.LblStatus.Text = $m }
@@ -252,8 +368,8 @@ function Update-All {
         if (-not $x.Form -or $x.Form.IsDisposed) { continue }
         $x.Cmb.Items.Clear()
         if ($hayir) {
-            $x.LblInfo.Text = "Ikinci ekran (projeksiyon) bulunamadi."
-            $x.LblDurum.Text = "-> Kabloyu takin, Win+P ile Genislet secin, sonra Yenile."
+            $x.LblInfo.Text = L 'noScreen'
+            $x.LblDurum.Text = L 'noScreenHint'
             $x.LblDurum.ForeColor = [System.Drawing.Color]::DarkOrange
             foreach ($c in $x.Buttons) { $c.Enabled = $false }
             $x.Cmb.Enabled = $false
@@ -261,15 +377,15 @@ function Update-All {
         }
         foreach ($c in $x.Buttons) { $c.Enabled = $true }
         $x.Cmb.Enabled = $true
-        $x.LblInfo.Text = "Hedef: $($script:target)`r`nMevcut: $($cur.dmPelsWidth) x $($cur.dmPelsHeight) @ $($cur.dmDisplayFrequency) Hz"
+        $x.LblInfo.Text = L 'targetInfo' @($script:target, ("$($cur.dmPelsWidth) x $($cur.dmPelsHeight) @ $($cur.dmDisplayFrequency) Hz"))
         if ($edid -eq "ok") {
-            $x.LblDurum.Text = "Kablo iyi: cihaz tanindi (EDID okundu)."
+            $x.LblDurum.Text = L 'edidOk'
             $x.LblDurum.ForeColor = [System.Drawing.Color]::DarkGreen
         } elseif ($edid -eq "none") {
-            $x.LblDurum.Text = "Kablo DDC tasimiyor: model taninmiyor, liste genel modlar."
+            $x.LblDurum.Text = L 'edidNone'
             $x.LblDurum.ForeColor = [System.Drawing.Color]::DarkOrange
         } else {
-            $x.LblDurum.Text = "Kablo durumu okunamadi; listeden secin."
+            $x.LblDurum.Text = L 'edidUnknown'
             $x.LblDurum.ForeColor = [System.Drawing.Color]::DimGray
         }
         $sel = $null
@@ -285,8 +401,9 @@ function Update-All {
 }
 
 function Apply-Preset([int]$w, [int]$h, [int]$hz) {
-    if (-not $script:target) { Set-Message "Once projeksiyonu baglayin (Win+P)."; return }
-    Set-Message (Apply-Mode $script:target $w $h $hz)
+    if (-not $script:target) { Set-Message (L 'needProj') 'needProj' @(); return }
+    $r = Apply-Mode $script:target $w $h $hz
+    Set-Message $r.Text $r.Key $r.Args
     foreach ($x in $script:windows) { $x.BtnUndo.Enabled = ($null -ne $script:lastMode) }
     Update-All
 }
@@ -294,7 +411,8 @@ function Apply-Preset([int]$w, [int]$h, [int]$hz) {
 function Undo-Mode {
     if (-not $script:target -or -not $script:lastMode) { return }
     $m = $script:lastMode
-    Set-Message (Apply-Mode $script:target $m.W $m.H $m.Hz)
+    $r = Apply-Mode $script:target $m.W $m.H $m.Hz
+    Set-Message $r.Text $r.Key $r.Args
     Update-All
 }
 
@@ -303,8 +421,8 @@ function Update-Window($x) {
     $hayir = -not $script:target
     $x.Cmb.Items.Clear()
     if ($hayir) {
-        $x.LblInfo.Text = "Ikinci ekran (projeksiyon) bulunamadi."
-        $x.LblDurum.Text = "-> Kabloyu takin, Win+P ile Genislet secin, sonra Yenile."
+        $x.LblInfo.Text = L 'noScreen'
+        $x.LblDurum.Text = L 'noScreenHint'
         $x.LblDurum.ForeColor = [System.Drawing.Color]::DarkOrange
         foreach ($c in $x.Buttons) { $c.Enabled = $false }
         $x.Cmb.Enabled = $false
@@ -313,11 +431,11 @@ function Update-Window($x) {
     foreach ($c in $x.Buttons) { $c.Enabled = $true }
     $x.Cmb.Enabled = $true
     $cur = Get-CurrentMode $script:target
-    $x.LblInfo.Text = "Hedef: $($script:target)`r`nMevcut: $($cur.dmPelsWidth) x $($cur.dmPelsHeight) @ $($cur.dmDisplayFrequency) Hz"
+    $x.LblInfo.Text = L 'targetInfo' @($script:target, ("$($cur.dmPelsWidth) x $($cur.dmPelsHeight) @ $($cur.dmDisplayFrequency) Hz"))
     $e = Get-EdidState $script:target
-    if ($e -eq "ok") { $x.LblDurum.Text = "Kablo iyi: cihaz tanindi (EDID okundu)."; $x.LblDurum.ForeColor = [System.Drawing.Color]::DarkGreen }
-    elseif ($e -eq "none") { $x.LblDurum.Text = "Kablo DDC tasimiyor: model taninmiyor, liste genel modlar."; $x.LblDurum.ForeColor = [System.Drawing.Color]::DarkOrange }
-    else { $x.LblDurum.Text = "Kablo durumu okunamadi; listeden secin."; $x.LblDurum.ForeColor = [System.Drawing.Color]::DimGray }
+    if ($e -eq "ok") { $x.LblDurum.Text = L 'edidOk'; $x.LblDurum.ForeColor = [System.Drawing.Color]::DarkGreen }
+    elseif ($e -eq "none") { $x.LblDurum.Text = L 'edidNone'; $x.LblDurum.ForeColor = [System.Drawing.Color]::DarkOrange }
+    else { $x.LblDurum.Text = L 'edidUnknown'; $x.LblDurum.ForeColor = [System.Drawing.Color]::DimGray }
     $sel = $null
     foreach ($m in (Get-Modes $script:target)) {
         $disp = "{0} x {1}  @ {2} Hz" -f $m.W, $m.H, $m.Hz
@@ -342,12 +460,74 @@ function Step-Mode([int]$delta) {
     if ($m) { Apply-Preset $m.W $m.H $m.Hz }
 }
 
+# ---------------- Bayrak ikonlari (Windows'ta emoji bayrak harf cifti olarak gorunuyor) ----------------
+function New-FlagImage([string]$ulke) {
+    $bmp = New-Object System.Drawing.Bitmap(18, 12)
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    if ($ulke -eq "tr") {
+        $g.Clear([System.Drawing.Color]::FromArgb(227, 10, 23))
+        $beyaz = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
+        $kirmizi = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(227, 10, 23))
+        $g.FillEllipse($beyaz, 3, 1, 9, 10)
+        $g.FillEllipse($kirmizi, 6, 0, 9, 10)
+        $pts = @()
+        for ($i = 0; $i -lt 10; $i++) {
+            $ang = [math]::PI/2 + $i * [math]::PI/5
+            $r = if ($i % 2 -eq 0) { 2.2 } else { 0.9 }
+            $pts += (New-Object System.Drawing.PointF([float](12.5 + $r*[math]::Cos($ang)), [float](6 + $r*[math]::Sin($ang))))
+        }
+        $g.FillPolygon($beyaz, $pts)
+    } else {
+        $g.Clear([System.Drawing.Color]::FromArgb(0, 36, 125))
+        $beyaz = New-Object System.Drawing.Pen([System.Drawing.Color]::White, 4)
+        $kirmizi = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(200, 16, 46), 2)
+        $g.DrawLine($beyaz, 0, 0, 18, 12); $g.DrawLine($beyaz, 18, 0, 0, 12)
+        $g.DrawLine($kirmizi, 0, 0, 18, 12); $g.DrawLine($kirmizi, 18, 0, 0, 12)
+        $g.DrawLine($beyaz, 9, 0, 9, 12); $g.DrawLine($beyaz, 0, 6, 18, 6)
+        $g.DrawLine($kirmizi, 9, 0, 9, 12); $g.DrawLine($kirmizi, 0, 6, 18, 6)
+    }
+    $g.Dispose()
+    return $bmp
+}
+
+function Apply-Language([string]$yeni) {
+    $script:lang = $yeni
+    try {
+        if (-not (Test-Path $script:ayarDir)) { New-Item -ItemType Directory -Path $script:ayarDir -Force | Out-Null }
+        Set-Content -Path $script:langDosya -Value $yeni -Encoding ASCII
+    } catch { }
+    foreach ($x in $script:windows) {
+        if (-not $x.Form -or $x.Form.IsDisposed) { continue }
+        $x.Form.Text = L 'title'
+        $x.LblPick.Text = L 'modePick'
+        $x.LblLang.Text = L 'langLabel'
+        $x.ChkAuto.Text = L 'auto'
+        $x.BtnApply.Text = L 'apply'
+        $x.Btn1280x768.Text = L 'preset1'
+        $x.Btn1024x768.Text = L 'preset2'
+        $x.Btn1280x720.Text = L 'preset3'
+        $x.Btn1280x800.Text = L 'preset4'
+        $x.Btn1920x1080.Text = L 'preset5'
+        $x.BtnEdge.Text = L 'edge'
+        $x.BtnUp.Text = L 'up'
+        $x.BtnDown.Text = L 'down'
+        $x.BtnUndo.Text = L 'undo'
+        $x.BtnRefresh.Text = L 'refresh'
+        $x.BtnClose.Text = L 'close'
+        $x.BtnTelegram.Text = L 'telegram'
+        $x.BtnTr.Text = "Türkçe"
+        $x.BtnEn.Text = "English"
+    }
+    Update-All
+    Refresh-Message
+}
+
 # ---------------- Pencere olusturucu ----------------
 function New-ToolWindow([bool]$isMirror) {
     $x = @{ Buttons = @() }
     $form = New-Object System.Windows.Forms.Form
-    if ($isMirror) { $form.Text = "Projeksiyon Ayari" } else { $form.Text = "Projeksiyon Ayari" }
-    $form.Size = New-Object System.Drawing.Size(520, 366)
+    $form.Text = L 'title'
+    $form.Size = New-Object System.Drawing.Size(520, 440)
     $form.StartPosition = "Manual"
     $form.FormBorderStyle = "FixedSingle"
     $form.MaximizeBox = $false
@@ -355,44 +535,73 @@ function New-ToolWindow([bool]$isMirror) {
     $form.KeyPreview = $true
     $x.Form = $form
 
+    # Ust: dil secici (buton tabanli, bayrak ikonlu)
+    $lblLang = New-Object System.Windows.Forms.Label
+    $lblLang.Location = New-Object System.Drawing.Point(240, 16)
+    $lblLang.Size = New-Object System.Drawing.Size(120, 20)
+    $lblLang.Text = L 'langLabel'
+    $form.Controls.Add($lblLang)
+    $x.LblLang = $lblLang
+
+    $btnTr = New-Object System.Windows.Forms.Button
+    $btnTr.Location = New-Object System.Drawing.Point(15, 8)
+    $btnTr.Size = New-Object System.Drawing.Size(100, 30)
+    $btnTr.Text = "Türkçe"
+    $btnTr.Image = New-FlagImage "tr"
+    $btnTr.TextImageRelation = "ImageBeforeText"
+    $btnTr.Add_Click({ Apply-Language "tr" })
+    $form.Controls.Add($btnTr)
+    $x.BtnTr = $btnTr
+
+    $btnEn = New-Object System.Windows.Forms.Button
+    $btnEn.Location = New-Object System.Drawing.Point(125, 8)
+    $btnEn.Size = New-Object System.Drawing.Size(100, 30)
+    $btnEn.Text = "English"
+    $btnEn.Image = New-FlagImage "gb"
+    $btnEn.TextImageRelation = "ImageBeforeText"
+    $btnEn.Add_Click({ Apply-Language "en" })
+    $form.Controls.Add($btnEn)
+    $x.BtnEn = $btnEn
+
     $lblInfo = New-Object System.Windows.Forms.Label
-    $lblInfo.Location = New-Object System.Drawing.Point(15, 10)
+    $lblInfo.Location = New-Object System.Drawing.Point(15, 44)
     $lblInfo.Size = New-Object System.Drawing.Size(490, 40)
     $lblInfo.Font = New-Object System.Drawing.Font("Segoe UI", 9)
     $form.Controls.Add($lblInfo)
     $x.LblInfo = $lblInfo
 
     $lblDurum = New-Object System.Windows.Forms.Label
-    $lblDurum.Location = New-Object System.Drawing.Point(15, 52)
+    $lblDurum.Location = New-Object System.Drawing.Point(15, 86)
     $lblDurum.Size = New-Object System.Drawing.Size(490, 20)
     $lblDurum.Font = New-Object System.Drawing.Font("Segoe UI", 9, [System.Drawing.FontStyle]::Bold)
     $form.Controls.Add($lblDurum)
     $x.LblDurum = $lblDurum
 
     $lblPick = New-Object System.Windows.Forms.Label
-    $lblPick.Location = New-Object System.Drawing.Point(15, 80)
+    $lblPick.Location = New-Object System.Drawing.Point(15, 114)
     $lblPick.Size = New-Object System.Drawing.Size(230, 18)
-    $lblPick.Text = "Cozunurluk (60 Hz, buyukten kucuge):"
+    $lblPick.Text = L 'modePick'
     $form.Controls.Add($lblPick)
+    $x.LblPick = $lblPick
 
     $cmb = New-Object System.Windows.Forms.ComboBox
-    $cmb.Location = New-Object System.Drawing.Point(15, 100)
+    $cmb.Location = New-Object System.Drawing.Point(15, 134)
     $cmb.Size = New-Object System.Drawing.Size(345, 24)
     $cmb.DropDownStyle = "DropDownList"
     $form.Controls.Add($cmb)
     $x.Cmb = $cmb
 
     $btnApply = New-Object System.Windows.Forms.Button
-    $btnApply.Location = New-Object System.Drawing.Point(370, 99)
+    $btnApply.Location = New-Object System.Drawing.Point(370, 133)
     $btnApply.Size = New-Object System.Drawing.Size(130, 26)
-    $btnApply.Text = "Uygula"
+    $btnApply.Text = L 'apply'
     $form.Controls.Add($btnApply)
     $x.Buttons += $btnApply
 
     $chkAuto = New-Object System.Windows.Forms.CheckBox
-    $chkAuto.Location = New-Object System.Drawing.Point(250, 76)
-    $chkAuto.Size = New-Object System.Drawing.Size(200, 22)
-    $chkAuto.Text = "Baglaninca otomatik uygula"
+    $chkAuto.Location = New-Object System.Drawing.Point(250, 110)
+    $chkAuto.Size = New-Object System.Drawing.Size(260, 22)
+    $chkAuto.Text = L 'auto'
     $chkAuto.Font = New-Object System.Drawing.Font("Segoe UI", 8)
     $form.Controls.Add($chkAuto)
     $x.ChkAuto = $chkAuto
@@ -407,28 +616,38 @@ function New-ToolWindow([bool]$isMirror) {
         return $b
     }
 
-    $x.Btn1280x768 = Add-Btn "1280 x 768" 15 140 150 30 { Apply-Preset 1280 768 60 }
-    $x.Btn1024x768 = Add-Btn "1024 x 768" 175 140 150 30 { Apply-Preset 1024 768 60 }
-    $x.Btn1280x720 = Add-Btn "1280 x 720" 335 140 150 30 { Apply-Preset 1280 720 60 }
-    $x.Btn1280x800 = Add-Btn "1280 x 800" 15 176 150 30 { Apply-Preset 1280 800 60 }
-    $x.Btn1920x1080 = Add-Btn "1920 x 1080" 175 176 150 30 { Apply-Preset 1920 1080 60 }
-    $x.BtnEdge = Add-Btn "Kenar Testi" 335 176 150 30 { if ($script:target) { Show-EdgeTest $script:target } }
-    $x.BtnUp = Add-Btn "Yukari (^)" 15 212 95 30 { Step-Mode -1 }
-    $x.BtnDown = Add-Btn "Asagi (v)" 115 212 95 30 { Step-Mode 1 }
-    $x.BtnUndo = Add-Btn "Geri Al" 215 212 130 30 { Undo-Mode }
-    $x.BtnRefresh = Add-Btn "Yenile" 350 212 70 30 { Update-All }
-    $x.BtnClose = Add-Btn "Kapat" 425 212 70 30 { $script:cikis = $true; $form.Close() }
+    $x.Btn1280x768 = Add-Btn (L 'preset1') 15 174 150 30 { Apply-Preset 1280 768 60 }
+    $x.Btn1024x768 = Add-Btn (L 'preset2') 175 174 150 30 { Apply-Preset 1024 768 60 }
+    $x.Btn1280x720 = Add-Btn (L 'preset3') 335 174 150 30 { Apply-Preset 1280 720 60 }
+    $x.Btn1280x800 = Add-Btn (L 'preset4') 15 210 150 30 { Apply-Preset 1280 800 60 }
+    $x.Btn1920x1080 = Add-Btn (L 'preset5') 175 210 150 30 { Apply-Preset 1920 1080 60 }
+    $x.BtnEdge = Add-Btn (L 'edge') 335 210 150 30 { if ($script:target) { Show-EdgeTest $script:target } }
+    $x.BtnUp = Add-Btn (L 'up') 15 246 95 30 { Step-Mode -1 }
+    $x.BtnDown = Add-Btn (L 'down') 115 246 95 30 { Step-Mode 1 }
+    $x.BtnUndo = Add-Btn (L 'undo') 215 246 130 30 { Undo-Mode }
+    $x.BtnRefresh = Add-Btn (L 'refresh') 350 246 70 30 { Update-All }
+    $x.BtnClose = Add-Btn (L 'close') 425 246 70 30 { $script:cikis = $true; $form.Close() }
 
     foreach ($b in @($x.Btn1280x768,$x.Btn1024x768,$x.Btn1280x720,$x.Btn1280x800,$x.Btn1920x1080,$x.BtnEdge,$x.BtnUp,$x.BtnDown,$x.BtnUndo,$x.BtnRefresh)) { $x.Buttons += $b }
     $x.BtnUndo.Enabled = $false
 
     $lblStatus = New-Object System.Windows.Forms.Label
-    $lblStatus.Location = New-Object System.Drawing.Point(15, 250)
-    $lblStatus.Size = New-Object System.Drawing.Size(490, 70)
+    $lblStatus.Location = New-Object System.Drawing.Point(15, 284)
+    $lblStatus.Size = New-Object System.Drawing.Size(490, 66)
     $lblStatus.Font = New-Object System.Drawing.Font("Segoe UI", 9, [System.Drawing.FontStyle]::Bold)
     $lblStatus.ForeColor = [System.Drawing.Color]::DarkGreen
     $form.Controls.Add($lblStatus)
     $x.LblStatus = $lblStatus
+
+    # Altta Telegram butonu
+    $btnTg = New-Object System.Windows.Forms.Button
+    $btnTg.Location = New-Object System.Drawing.Point(15, 362)
+    $btnTg.Size = New-Object System.Drawing.Size(490, 30)
+    $btnTg.Text = L 'telegram'
+    $btnTg.Font = New-Object System.Drawing.Font("Segoe UI", 9, [System.Drawing.FontStyle]::Bold)
+    $btnTg.Add_Click({ Start-Process "https://t.me/yeb_dbm" })
+    $form.Controls.Add($btnTg)
+    $x.BtnTelegram = $btnTg
 
     # olaylar
     $btnApply.Add_Click({
@@ -447,8 +666,8 @@ function New-ToolWindow([bool]$isMirror) {
         if ($script:cfgYukleniyor) { return }
         $c = Get-OtoConfig
         Save-OtoConfig ([bool]$x.ChkAuto.Checked) $c.mode
-        if ($x.ChkAuto.Checked) { Set-Message "Otomatik acik: projeksiyon baglaninca $($c.mode) uygulanir." }
-        else { Set-Message "Otomatik kapali." }
+        if ($x.ChkAuto.Checked) { Set-Message (L 'autoOn' @($c.mode)) 'autoOn' @($c.mode) }
+        else { Set-Message (L 'autoOff') 'autoOff' @() }
     })
 
     foreach ($c in $form.Controls) {
@@ -497,7 +716,7 @@ $main.Form.Add_Shown({
     Place-Window $main $true
     [void][ProjDisp]::SetForegroundWindow($h)
     $son = Get-LastModeText
-    if ($son) { $main.LblStatus.Text = "Son kullanilan mod: $son`r`nKirpma varsa once 'Kenar Testi'ne bakin." }
+    if ($son) { Set-Message (L 'statusLast' @($son)) 'statusLast' @($son) }
     Update-All
     $script:sonEtkilesim = Get-Date
     $timer.Start()
