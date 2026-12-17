@@ -1,6 +1,20 @@
-# 🖥️ Projeksiyon Çözünürlük Aracı
+<p align="center">
+  <img src="docs/kapak.jpg" alt="Gece sarayı" width="100%">
+</p>
 
-[🇹🇷 Türkçe](#-türkçe) · [🇬🇧 English](#-english)
+<h1 align="center">Projeksiyon Çözünürlük Aracı</h1>
+
+<p align="center"><i>VGA'da kırpılan sağ/alt kenar sorunu — yerel, kurulumsuz.</i></p>
+
+<p align="center">
+  <img alt="" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?logo=windows&logoColor=white&style=flat-square">
+  <img alt="" src="https://img.shields.io/badge/yonetici%20yetkisi-yok-c9a24a?style=flat-square">
+  <img alt="" src="https://img.shields.io/badge/internet-gerekmez-2b2620?style=flat-square">
+</p>
+
+<p align="center"><img src="docs/ayrac.svg" alt="" width="360"></p>
+
+<p align="center">🇹🇷 <a href="#-türkçe">Türkçe</a> · 🇬🇧 <a href="#-english">English</a></p>
 
 Windows laptopunuzu VGA projeksiyona bağlayıp sunum yaptığınızda oluşan **sağ/alt kırpma** sorununu çözen, tamamen yerel çalışan küçük bir araç. İnternet, yönetici yetkisi, sürücü kurulumu veya projeksiyon markasını bilme gerektirmez.
 
@@ -144,6 +158,12 @@ Windows 10/11 · PowerShell 5.1 · No admin rights · No internet. Scripts only 
 
 **License:** MIT — [LICENSE](LICENSE).
 
----
+<p align="center"><img src="docs/ayrac.svg" alt="" width="360"></p>
 
-[![💬 Telegram: @yeb_dbm](https://img.shields.io/badge/Telegram-%F0%9F%92%AC%20%40yeb__dbm-26A5E4?logo=telegram&logoColor=white)](https://t.me/yeb_dbm)
+<p align="center">
+  <b>balyiyen</b> · <a href="https://t.me/yeb_dbm">Telegram</a> · <a href="https://github.com/balyiyen?tab=repositories">Diğer araçlar</a>
+</p>
+
+<p align="center"><sub>Vibecoding ile geliştirildi.</sub></p>
+
+<p align="center"><sub>Kapak fotoğrafı: Topkapı Sarayı Harem — <a href="https://commons.wikimedia.org/wiki/File:Topkapi_Palace_Harem_Interior_Rococo_Room.jpg">Emirrnk1</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></sub></p>

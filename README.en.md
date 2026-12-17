@@ -1,6 +1,20 @@
-# Projection Resolution Tool
+<p align="right"><a href="README.md">🇹🇷 Türkçe</a> · <b>🇬🇧 English</b></p>
 
-[![Türkçe](https://img.shields.io/badge/T%C3%BCrk%C3%A7e%20%F0%9F%87%B9%F0%9F%87%B7-README-green)](README.md) [![English](https://img.shields.io/badge/English%20%F0%9F%87%AC%F0%9F%87%A7-README-green)](README.en.md) [![Telegram](https://img.shields.io/badge/Telegram-%F0%9F%92%AC%20yeb__dbm-26A5E4?logo=telegram&logoColor=white)](https://t.me/yeb_dbm)
+<p align="center">
+  <img src="docs/kapak.jpg" alt="Night palace" width="100%">
+</p>
+
+<h1 align="center">Projection Resolution Tool</h1>
+
+<p align="center"><i>Fixes the right/bottom crop on VGA projectors — local, no install.</i></p>
+
+<p align="center">
+  <img alt="" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?logo=windows&logoColor=white&style=flat-square">
+  <img alt="" src="https://img.shields.io/badge/admin%20rights-none-c9a24a?style=flat-square">
+  <img alt="" src="https://img.shields.io/badge/internet-not%20required-2b2620?style=flat-square">
+</p>
+
+<p align="center"><img src="docs/ayrac.svg" alt="" width="360"></p>
 
 A small, fully local toolset for Windows laptops that fixes the **right/bottom
 cropping** you get when presenting on a VGA projector.
@@ -146,6 +160,12 @@ powershell -File projeksiyon-otomatik.ps1 -TestNoApply
 
 MIT — see [LICENSE](LICENSE).
 
----
+<p align="center"><img src="docs/ayrac.svg" alt="" width="360"></p>
 
-[![💬 Contact on Telegram](https://img.shields.io/badge/Contact%20on%20Telegram-%F0%9F%92%AC%20%40yeb__dbm-26A5E4?logo=telegram&logoColor=white)](https://t.me/yeb_dbm)
+<p align="center">
+  <b>balyiyen</b> · <a href="https://t.me/yeb_dbm">Telegram</a> · <a href="https://github.com/balyiyen?tab=repositories">More tools</a>
+</p>
+
+<p align="center"><sub>Built with vibecoding.</sub></p>
+
+<p align="center"><sub>Cover photo: Topkapı Palace Harem — <a href="https://commons.wikimedia.org/wiki/File:Topkapi_Palace_Harem_Interior_Rococo_Room.jpg">Emirrnk1</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></sub></p>
